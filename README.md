@@ -1,7 +1,10 @@
 # kfac-obs
 
-**Second-order neural compression & Hessian spectral auditing—from scratch in PyTorch.**
-Exact **Pearlmutter Hessian-vector products**, full-reorthogonalization **Lanczos SLQ** spectral density, iterative **Sherman–Morrison WoodFisher**, **K-FAC** Kronecker-factored curvature, and **constrained group Optimal Brain Surgeon (OBS)** weight compensation—compared honestly against **Magnitude**, **Taylor-1**, **Wanda**, and **Diagonal Fisher (OBD)**.
+**Shrinks a neural network by removing most of its weights and adjusting the rest to make up for it.**
+
+With 80% of the weights gone and no retraining, the best method here keeps 93.5% accuracy, against 98.6% for the full network. Removing the smallest weights, the common approach, keeps 82.6%. The difference comes from using curvature, which shows how the remaining weights should change.
+
+Everything is written from scratch in PyTorch: K-FAC, WoodFisher, Optimal Brain Surgeon, and the simpler methods they are compared with.
 
 ![CI](https://github.com/solomonriaz/kfac-obs/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
