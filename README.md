@@ -20,8 +20,8 @@ Everything is written from scratch in PyTorch: K-FAC, WoodFisher, Optimal Brain 
 2. **Exact constrained OBS weight compensation is worth `+20` to `+28` percentage points.** Isolating saliency masks from surviving-weight surgery at `90%` sparsity:
    - `obc_obs`: `36.8% → 64.9%` (**`+28.2 pp`**)
    - `kfac_obs`: `41.8% → 61.8%` (**`+20.0 pp`**)
-   - `woodfisher_obs`: `39.9% → 32.9%` (**`-7.0 pp`** — honest failure analysis: rank-128 block empirical Fisher inversions become noisy at 90% sparsity compared to exact full-rank input-Hessian / Kronecker factors!)
-3. **Why diagonal Fisher breaks under correlated features.** Sweeping AR(1) correlation $\rho = 0.00 \to 0.93$ at `90%` sparsity (`dense ≈ 98.3%`), at $\rho = 0.93$ `K-FAC OBS` reaches **`63.9%`**—nearly **2× Diagonal Fisher (`32.3%`)** and **`+15.1 pp`** above Magnitude (`48.8%`).
+   - `woodfisher_obs`: `39.9% → 32.9%` (**`-7.0 pp`**; rank-128 block empirical Fisher inversions become noisy at 90% sparsity compared to exact full-rank input-Hessian / Kronecker factors!)
+3. **Why diagonal Fisher breaks under correlated features.** Sweeping AR(1) correlation $\rho = 0.00 \to 0.93$ at `90%` sparsity (`dense ≈ 98.3%`), at $\rho = 0.93$ `K-FAC OBS` reaches **`63.9%`**: nearly **2× Diagonal Fisher (`32.3%`)** and **`+15.1 pp`** above Magnitude (`48.8%`).
 4. **Curvature sharpness audit (Lanczos SLQ).** The dense solution sits in an ultra-flat basin (`λ_max = 0.08`, `Tr(H) = 0.4`). At `80%` sparsity, `Magnitude` explodes bulk Hessian trace to **`139.9`**, while **`K-FAC OBS` keeps trace `2.3×` lower (`61.4`)** despite a single sharp outlier mode (`λ_max = 12.4` vs. `6.7`).
 
 ---
@@ -92,4 +92,4 @@ kfac-obs plot --report-json results/benchmark.json --assets-dir assets
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
